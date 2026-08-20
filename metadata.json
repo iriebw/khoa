@@ -1,0 +1,6 @@
+{
+  "name": "Discord Bot Manager & Studio",
+  "description": "Comprehensive Discord Selfbot and Bot Management Dashboard with live commands, VietQR, Crypto utilities, automation engines, token manager, and code exporter based on index.js architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
