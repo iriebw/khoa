@@ -76,13 +76,13 @@ export const DiscordLiveRunner: React.FC<DiscordLiveRunnerProps> = ({
   };
 
   const testCommands = [
-    { label: 'Bắt tin nhắn bị xóa (Snipe)', cmd: `${prefix}snipe`, desc: 'Xem lại tin nhắn bị xóa gần nhất trong kênh hiện tại' },
-    { label: 'Bật tự động gửi lại tin xóa', cmd: `${prefix}antidelete on`, desc: 'Tự động bắt & gửi lại ngay tin nhắn khi có người xóa trong kênh' },
-    { label: 'Xem tin nhắn vừa sửa', cmd: `${prefix}editsnipe`, desc: 'Xem nội dung trước và sau khi chỉnh sửa của tin nhắn' },
+    { label: 'Spam tuỳ chỉnh thời gian', cmd: `${prefix}spam 10 1s Xin chào {i}! [{time}]`, desc: 'Gửi 10 tin nhắn, mỗi tin cách nhau 1 giây (1s, 500ms, 2s...)' },
+    { label: 'Bắt tin nhắn bị xóa (Snipe)', cmd: `${prefix}snipe`, desc: 'Xem lại tin nhắn bị xóa dạng: `123564366` nội dung tin nhắn' },
+    { label: 'Treo Voice 24/7 (AFK)', cmd: `${prefix}vc247 on 1536684962655506533`, desc: 'Treo tài khoản trong phòng voice 24/24 (Hỗ trợ cả link kênh Discord)' },
+    { label: 'Rời phòng Voice', cmd: `${prefix}vcleave`, desc: 'Rời khỏi phòng voice hiện tại' },
+    { label: 'Xóa tin nhắn của Bot (.clear)', cmd: `${prefix}clear 20`, desc: 'Tự động quét & xóa tin nhắn do chính bạn gửi trong kênh' },
     { label: 'Tạo VietQR trực tiếp', cmd: `${prefix}vietqr 50000 Nap tien game`, desc: 'Tự động vẽ ảnh QR kèm STK/CTK vào kênh chat Discord' },
     { label: 'Kiểm tra Ping', cmd: `${prefix}ping`, desc: 'Xem độ trễ kết nối Discord Gateway thực tế' },
-    { label: 'Gửi thông tin STK', cmd: `${prefix}stk`, desc: 'Gửi nhanh thông tin tài khoản ngân hàng' },
-    { label: 'Tỷ giá LTC', cmd: `${prefix}ltc`, desc: 'Tra cứu giá LTC thời gian thực từ CoinGecko' },
     { label: 'Menu trợ giúp', cmd: `${prefix}help`, desc: 'Hiển thị danh sách tất cả các lệnh của bot' }
   ];
 

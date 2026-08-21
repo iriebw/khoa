@@ -276,6 +276,119 @@ export const ConfigSettings: React.FC<ConfigSettingsProps> = ({
           </div>
         </div>
 
+        {/* Voice 24/7 & AFK Section */}
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 md:col-span-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <h3 className="text-sm font-bold text-white flex items-center space-x-2">
+              <Layers className="w-4 h-4 text-emerald-400" />
+              <span>Cấu Hình Treo Voice 24/7 AFK (Voice Channel Stay &amp; Auto Reconnect)</span>
+            </h3>
+            <div className="flex items-center space-x-2 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1 rounded-lg">
+              <span className="text-xs text-emerald-300 font-medium">Lệnh Discord:</span>
+              <code className="text-xs font-mono text-emerald-200">{formData.prefix || '.'}vc247 on &lt;id&gt; | {formData.prefix || '.'}vcleave</code>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="md:col-span-2 space-y-2">
+              <label className="block text-xs font-semibold text-slate-300">
+                ID Kênh Voice Treo 24/7 (Voice Channel ID)
+              </label>
+              <input
+                id="cfg-voice247-channel-input"
+                type="text"
+                value={formData.voice247?.channelId || ''}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFormData(prev => ({
+                    ...prev,
+                    voice247: {
+                      enabled: prev.voice247?.enabled ?? false,
+                      channelId: val,
+                      selfMute: prev.voice247?.selfMute ?? true,
+                      selfDeaf: prev.voice247?.selfDeaf ?? true,
+                      selfVideo: prev.voice247?.selfVideo ?? false
+                    }
+                  }));
+                }}
+                placeholder="VD: 112233445566778899"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-emerald-500"
+              />
+              <p className="text-[11px] text-slate-500">
+                Tài khoản sẽ tự động kết nối vào kênh này khi khởi động và tự kết nối lại nếu bị ngắt kết nối.
+              </p>
+            </div>
+
+            <div className="space-y-3 p-3 bg-slate-950 rounded-xl border border-slate-800">
+              <label className="flex items-center justify-between text-xs cursor-pointer">
+                <span className="text-slate-300 font-medium">Bật Treo 24/7</span>
+                <input
+                  type="checkbox"
+                  checked={Boolean(formData.voice247?.enabled)}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setFormData(prev => ({
+                      ...prev,
+                      voice247: {
+                        enabled: checked,
+                        channelId: prev.voice247?.channelId || '',
+                        selfMute: prev.voice247?.selfMute ?? true,
+                        selfDeaf: prev.voice247?.selfDeaf ?? true,
+                        selfVideo: prev.voice247?.selfVideo ?? false
+                      }
+                    }));
+                  }}
+                  className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 bg-slate-900 border-slate-700"
+                />
+              </label>
+
+              <label className="flex items-center justify-between text-xs cursor-pointer">
+                <span className="text-slate-300 font-medium">Tự động Mute Mic</span>
+                <input
+                  type="checkbox"
+                  checked={formData.voice247?.selfMute !== false}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setFormData(prev => ({
+                      ...prev,
+                      voice247: {
+                        enabled: prev.voice247?.enabled ?? false,
+                        channelId: prev.voice247?.channelId || '',
+                        selfMute: checked,
+                        selfDeaf: prev.voice247?.selfDeaf ?? true,
+                        selfVideo: prev.voice247?.selfVideo ?? false
+                      }
+                    }));
+                  }}
+                  className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 bg-slate-900 border-slate-700"
+                />
+              </label>
+
+              <label className="flex items-center justify-between text-xs cursor-pointer">
+                <span className="text-slate-300 font-medium">Tự động Deafen Tai Nghe</span>
+                <input
+                  type="checkbox"
+                  checked={formData.voice247?.selfDeaf !== false}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setFormData(prev => ({
+                      ...prev,
+                      voice247: {
+                        enabled: prev.voice247?.enabled ?? false,
+                        channelId: prev.voice247?.channelId || '',
+                        selfMute: prev.voice247?.selfMute ?? true,
+                        selfDeaf: checked,
+                        selfVideo: prev.voice247?.selfVideo ?? false
+                      }
+                    }));
+                  }}
+                  className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 bg-slate-900 border-slate-700"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
         {/* Snipe & Anti-Delete Section */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 md:col-span-2">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
@@ -292,22 +405,22 @@ export const ConfigSettings: React.FC<ConfigSettingsProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-start justify-between gap-4">
               <div>
-                <h4 className="text-xs font-bold text-slate-200">Tự động bắt và gửi lại ngay (Auto-Resend)</h4>
+                <h4 className="text-xs font-bold text-slate-200">Tự động phát hiện &amp; gửi lại ngay (Auto-Resend)</h4>
                 <p className="text-xs text-slate-400 mt-1">
-                  Khi bất kỳ ai trong kênh xóa tin nhắn hoặc ảnh, bot tự động chụp lại nội dung, tag tên người xóa và gửi ngay vào kênh chat.
+                  Mặc định TẮT (chỉ xem khi gõ <code className="text-cyan-300">{formData.prefix || '.'}snipe</code>). Bật nếu muốn bot tự động gửi lại ngay khi ai đó vừa bấm xóa tin nhắn.
                 </p>
               </div>
               <button
                 type="button"
                 id="toggle-antidelete-btn"
-                onClick={() => handleChange('autoResendDeleted', formData.autoResendDeleted === false)}
+                onClick={() => handleChange('autoResendDeleted', !Boolean(formData.autoResendDeleted))}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  formData.autoResendDeleted !== false ? 'bg-cyan-600' : 'bg-slate-700'
+                  Boolean(formData.autoResendDeleted) ? 'bg-cyan-600' : 'bg-slate-700'
                 }`}
               >
                 <span
                   className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                    formData.autoResendDeleted !== false ? 'translate-x-5' : 'translate-x-0'
+                    Boolean(formData.autoResendDeleted) ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </button>

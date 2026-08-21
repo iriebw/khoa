@@ -446,6 +446,8 @@ export default function App() {
         {activeTab === 'automation' && (
           <AutomationHub
             prefix={config.prefix}
+            config={config}
+            onUpdateConfig={handleUpdateConfig}
             autoResponses={autoResponses}
             autoMessages={autoMessages}
             autoDmConfig={autoDmConfig}

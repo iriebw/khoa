@@ -18,6 +18,14 @@ export interface BotConfig {
   templateID: string;
   autoResendDeleted?: boolean;
   logDeletedMessages?: boolean;
+  voice247?: {
+    enabled: boolean;
+    channelId: string;
+    guildId?: string;
+    selfMute?: boolean;
+    selfDeaf?: boolean;
+    selfVideo?: boolean;
+  };
 }
 
 export interface DiscordToken {
